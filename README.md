@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🩸 LifeFlow — Blood Donation Application
 
-## Getting Started
+**LifeFlow** is a full-stack blood donation platform designed to connect blood donors with patients in need across Bangladesh. It features role-based access control (**Admin**, **Donor**, **Volunteer**), real-time donation request tracking, donor search with PDF export, SSLCommerz funding integration, and a bilingual **BloodCare AI** assistant.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌐 Live Links & Repositories
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Live Site:** [https://bloodflowbd.vercel.app](https://bloodflowbd.vercel.app)
+- **Server API:** [https://blood-flow-server-virid.vercel.app](https://blood-flow-server-virid.vercel.app)
+- **Client Repository:** [https://github.com/TSISabit/Blood-Flow-Client](https://github.com/TSISabit/Blood-Flow-Client)
+- **Server Repository:** [https://github.com/TSISabit/Blood-Flow-Server](https://github.com/TSISabit/Blood-Flow-Server)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ✨ Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- **Role-Based Access Control (RBAC):** Dedicated dashboards and permissions for **Admin**, **Donor**, and **Volunteer** roles.
+- **Donation Request Lifecycle:** Create, edit, delete, and track blood donation requests across statuses (`pending` → `inprogress` → `done` / `canceled`).
+- **Donor Search & PDF Export:** Search verified donors by Blood Group, District, and Upazila, and download donor lists as PDF.
+- **Admin Management & Analytics:** Manage users (block/unblock, promote to Volunteer/Admin), oversee all donation requests, and view platform statistics and charts.
+- **Funding via SSLCommerz:** Securely contribute funds to support blood donation drives with real-time funding history and total fund tracking.
+- **BloodCare AI Assistant:** Built-in bilingual (Bangla & English) AI chatbot powered by Google Gemini for donor eligibility, preparation, and aftercare guidance.
+- **Secure & Reload-Safe Auth:** JWT-based authentication with reload-safe private routes and ImgBB avatar uploads.
+- **Fully Responsive:** Optimized for mobile, tablet, and desktop devices.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Tech Stack
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Frontend:** Next.js (App Router), React, Tailwind CSS, Axios, React Hot Toast, Recharts, jsPDF
+- **Backend:** Node.js, Express.js (Modular Architecture), MongoDB, Mongoose, JWT
+- **Integrations:** SSLCommerz Payment Gateway, Google Gemini API, ImgBB Image Hosting
+- **Deployment:** Vercel (Client & Server)
