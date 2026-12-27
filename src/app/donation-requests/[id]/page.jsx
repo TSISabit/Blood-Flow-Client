@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import api from '@/lib/axios';
 import { useAuth } from '@/context/AuthContext';
@@ -7,7 +7,7 @@ import PrivateRoute from '@/components/PrivateRoute';
 import Navbar from '@/components/Navbar';
 import toast from 'react-hot-toast';
 
-export default function DonationDetailsPage() {
+function DonationDetailsContent() {
   const { id } = useParams();
   const { user } = useAuth();
   const [reqData, setReqData] = useState(null);
@@ -71,5 +71,13 @@ export default function DonationDetailsPage() {
         </div>
       )}
     </PrivateRoute>
+  );
+}
+
+export default function DonationDetailsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-rose-600 font-semibold">Loading...</div>}>
+      <DonationDetailsContent />
+    </Suspense>
   );
 }
