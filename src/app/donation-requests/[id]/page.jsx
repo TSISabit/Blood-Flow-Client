@@ -1,19 +1,20 @@
 'use client';
-import { useEffect, useState, use } from 'react';
+import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import api from '@/lib/axios';
 import { useAuth } from '@/context/AuthContext';
 import PrivateRoute from '@/components/PrivateRoute';
 import Navbar from '@/components/Navbar';
 import toast from 'react-hot-toast';
 
-export default function DonationDetailsPage({ params }) {
-  const { id } = use(params);
+export default function DonationDetailsPage() {
+  const { id } = useParams();
   const { user } = useAuth();
   const [reqData, setReqData] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
 
   const loadData = () => api.get(`/donations/${id}`).then(({ data }) => setReqData(data));
-  useEffect(() => { if (user) loadData(); }, [id, user]);
+  useEffect(() => { if (user && id) loadData(); }, [id, user]);
 
   const handleDonate = async (e) => {
     e.preventDefault();
